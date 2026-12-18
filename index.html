@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191d">
+  <title>SEFAZ-SP | Portal Institucional</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="brand-mark large">SP</div>
+      <p class="eyebrow">PORTAL INSTITUCIONAL</p>
+      <h1>Secretaria da Fazenda</h1>
+      <p class="muted">Estado de São Paulo</p>
+      <form id="loginForm" class="stack">
+        <label>Nome de usuário
+          <input id="loginName" autocomplete="username" placeholder="Ex.: Andre_Zahir" required>
+        </label>
+        <label>ID do SA-MP
+          <input id="loginId" inputmode="numeric" placeholder="Ex.: 28178" required>
+        </label>
+        <label>Senha
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+        </label>
+        <button class="btn primary full" type="submit">Entrar no portal</button>
+        <p id="loginMessage" class="form-message"></p>
+      </form>
+      <p class="tiny muted">Acesso de demonstração: crie uma conta no modo local. O acesso administrativo real exige configuração do Supabase.</p>
+      <button id="demoAccess" class="btn subtle full" type="button">Acessar demonstração</button>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="topbar">
+      <a class="brand" href="#" data-page="inicio">
+        <div class="brand-mark">SP</div>
+        <div><strong>SEFAZ-SP</strong><small>SECRETARIA DA FAZENDA</small></div>
+      </a>
+      <nav class="topnav" aria-label="Navegação principal">
+        <a href="#" data-page="inicio">Início</a>
+        <a href="#" data-page="institucional">Institucional</a>
+        <a href="#" data-page="diario">Diário Oficial</a>
+        <a href="#" data-page="transparencia">Transparência</a>
+        <a href="#" data-page="empresas">Empresas</a>
+        <a href="#" data-page="cegpip">CEGPIP</a>
+        <a href="#" data-page="ouvidoria">Ouvidoria</a>
+      </nav>
+      <div class="top-actions">
+        <button class="btn outline small" data-page="admin" id="adminShortcut">Área do Administrador</button>
+        <button class="avatar" id="profileShortcut" title="Meu perfil">AZ</button>
+        <button class="icon-btn" id="logoutBtn" title="Sair"><i data-lucide="log-out"></i></button>
+        <button class="icon-btn mobile-menu" id="mobileMenu" title="Abrir menu"><i data-lucide="menu"></i></button>
+      </div>
+    </header>
+
+    <div class="mobile-nav hidden" id="mobileNav">
+      <a href="#" data-page="inicio">Início</a><a href="#" data-page="institucional">Institucional</a>
+      <a href="#" data-page="diario">Diário Oficial</a><a href="#" data-page="transparencia">Transparência</a>
+      <a href="#" data-page="empresas">Empresas</a><a href="#" data-page="cegpip">CEGPIP</a>
+      <a href="#" data-page="ouvidoria">Ouvidoria</a><a href="#" data-page="delegacia">Delegacia Tributária</a>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="side-label">NAVEGAÇÃO</div>
+        <a href="#" data-page="inicio" class="side-link active"><i data-lucide="house"></i> Início</a>
+        <a href="#" data-page="institucional" class="side-link"><i data-lucide="landmark"></i> Institucional</a>
+        <div class="side-group">
+          <div class="side-label">PUBLICAÇÕES</div>
+          <a href="#" data-page="diario" class="side-link"><i data-lucide="book-open"></i> Diário Oficial</a>
+          <a href="#" data-page="transparencia" class="side-link"><i data-lucide="chart-no-axes-combined"></i> Transparência</a>
+          <a href="#" data-page="delegacia" class="side-link"><i data-lucide="scale"></i> Delegacia Tributária</a>
+        </div>
+        <div class="side-group">
+          <div class="side-label">SERVIÇOS</div>
+          <a href="#" data-page="empresas" class="side-link"><i data-lucide="building-2"></i> Empresas</a>
+          <a href="#" data-page="cegpip" class="side-link"><i data-lucide="users"></i> CEGPIP</a>
+          <a href="#" data-page="ouvidoria" class="side-link"><i data-lucide="messages-square"></i> Ouvidoria</a>
+        </div>
+        <div class="side-bottom">
+          <a href="#" data-page="perfil" class="side-link"><i data-lucide="user-round"></i> Meu perfil</a>
+          <a href="#" data-page="admin" class="side-link admin-only"><i data-lucide="shield-check"></i> Administração</a>
+          <div class="side-note"><span class="status-dot"></span> Portal institucional<br><small>Ambiente de demonstração</small></div>
+        </div>
+      </aside>
+
+      <main id="mainContent" class="content">
+        <section id="page-inicio" class="page active">
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="pill">PORTAL OFICIAL · SEFAZ-SP</span>
+              <h1>Secretaria da Fazenda<br><em>do Estado de São Paulo</em></h1>
+              <p>Informações institucionais, serviços ao contribuinte, transparência e publicações oficiais em um só lugar.</p>
+              <div class="hero-search"><i data-lucide="search"></i><input id="homeSearch" placeholder="Pesquisar portarias, documentos e publicações"><button class="btn gold" id="homeSearchBtn">Pesquisar</button></div>
+            </div>
+            <div class="hero-seal"><div class="seal-ring"><span>SP</span><small>FAZENDA<br>ESTADUAL</small></div></div>
+          </div>
+
+          <section class="section-block">
+            <div class="section-heading"><div><p class="eyebrow">ACESSO RÁPIDO</p><h2>Serviços e informações</h2><p class="muted">Acesse rapidamente as principais áreas da Secretaria.</p></div></div>
+            <div class="quick-grid">
+              <a class="quick-card" data-page="empresas"><span class="quick-icon red"><i data-lucide="building-2"></i></span><span><b>Cadastro empresarial</b><small>Solicitar registro de empresa</small></span><i data-lucide="arrow-up-right"></i></a>
+              <a class="quick-card" data-page="transparencia"><span class="quick-icon dark"><i data-lucide="chart-no-axes-combined"></i></span><span><b>Transparência</b><small>Consultar informações públicas</small></span><i data-lucide="arrow-up-right"></i></a>
+              <a class="quick-card" data-page="diario"><span class="quick-icon gold-bg"><i data-lucide="file-text"></i></span><span><b>Diário Oficial</b><small>Atos e publicações oficiais</small></span><i data-lucide="arrow-up-right"></i></a>
+              <a class="quick-card" data-page="cegpip"><span class="quick-icon purple"><i data-lucide="users"></i></span><span><b>CEGPIP</b><small>Comissão e atas oficiais</small></span><i data-lucide="arrow-up-right"></i></a>
+              <a class="quick-card" data-page="delegacia"><span class="quick-icon blue"><i data-lucide="scale"></i></span><span><b>Delegacia Tributária</b><small>Processos e publicações</small></span><i data-lucide="arrow-up-right"></i></a>
+              <a class="quick-card" data-page="ouvidoria"><span class="quick-icon green"><i data-lucide="messages-square"></i></span><span><b>Ouvidoria</b><small>Enviar manifestação</small></span><i data-lucide="arrow-up-right"></i></a>
+            </div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading split"><div><p class="eyebrow">PUBLICAÇÕES</p><h2>Últimas publicações</h2></div><a href="#" data-page="diario" class="text-link">Ver todas <span>→</span></a></div>
+            <div id="latestPublications" class="publication-grid"></div>
+          </section>
+          <section class="section-block stats-row">
+            <div class="stat-card"><span>Empresas cadastradas</span><b id="statCompanies">0</b><small>Registros no portal</small></div>
+            <div class="stat-card"><span>Publicações oficiais</span><b id="statPublications">0</b><small>Diário Oficial</small></div>
+            <div class="stat-card"><span>Atas da comissão</span><b id="statMinutes">0</b><small>CEGPIP</small></div>
+          </section>
+        </section>
+
+        <section id="page-institucional" class="page">
+          <div class="page-heading"><p class="eyebrow">A SECRETARIA</p><h1>Composição institucional</h1><p>Conheça a estrutura de direção da Secretaria da Fazenda.</p></div>
+          <div id="compositionList" class="people-grid"></div>
+          <div class="section-block"><h2>Estrutura organizacional</h2><div class="info-panel"><p>Organização administrativa da Secretaria da Fazenda. As unidades e seus responsáveis poderão ser cadastrados pelo painel administrativo.</p></div></div>
+        </section>
+
+        <section id="page-diario" class="page">
+          <div class="page-heading centered"><p class="eyebrow">ATOS E DOCUMENTOS OFICIAIS</p><h1>Diário Oficial</h1><p>O espaço oficial de portarias, ofícios, comunicados e demais atos da Secretaria.</p></div>
+          <div class="filter-bar"><input id="publicationSearch" placeholder="Buscar por número, título ou conteúdo"><select id="publicationType"><option value="">Todos os tipos</option><option>Portaria</option><option>Ofício</option><option>Comunicado</option><option>Nota Oficial</option><option>Resolução</option><option>Ata</option></select><select id="publicationYear"><option value="">Todos os anos</option><option>2026</option><option>2027</option></select><button class="btn primary" id="filterPublications">Filtrar</button></div>
+          <div id="publicationList" class="publication-list"></div>
+        </section>
+
+        <section id="page-transparencia" class="page">
+          <div class="page-heading"><p class="eyebrow">CONTROLE SOCIAL</p><h1>Portal da Transparência</h1><p>Consulte informações e documentos de interesse público.</p></div>
+          <div class="category-grid">
+            <button class="category-card" data-category="Movimentação Financeira"><i data-lucide="wallet"></i><b>Portarias de Movimentação Financeira</b><small>Registros e atos de movimentação</small></button>
+            <button class="category-card" data-category="Despesas Públicas"><i data-lucide="receipt"></i><b>Despesas públicas</b><small>Despesas e repasses informados</small></button>
+            <button class="category-card" data-category="Reajustes Salariais"><i data-lucide="badge-dollar-sign"></i><b>Reajustes salariais</b><small>Atos e alterações remuneratórias</small></button>
+            <button class="category-card" data-category="Contratos Administrativos"><i data-lucide="file-signature"></i><b>Contratos administrativos</b><small>Imagens dos contratos publicados</small></button>
+            <button class="category-card" data-category="Documentos Fiscais"><i data-lucide="folder-open"></i><b>Documentos e obrigações fiscais</b><small>Biblioteca de documentos oficiais</small></button>
+          </div>
+          <div class="section-block"><div class="section-heading split"><h2 id="transparencyTitle">Publicações de transparência</h2><button class="btn subtle small" id="clearTransparency">Ver todas</button></div><div id="transparencyList" class="publication-list"></div></div>
+        </section>
+
+        <section id="page-empresas" class="page">
+          <div class="page-heading"><p class="eyebrow">AMBIENTE EMPRESARIAL</p><h1>Empresas</h1><p>Solicite o registro e acompanhe as informações empresariais do ambiente SA-MP.</p></div>
+          <div class="tabs"><button class="tab active" data-tab="empresa-form">Solicitar abertura</button><button class="tab" data-tab="empresa-list">Empresas registradas</button><button class="tab" data-tab="empresa-ranking">Ranking empresarial</button></div>
+          <div id="empresa-form" class="tab-panel active"><form id="companyForm" class="form-card"><h2>Solicitação de abertura de empresa</h2><div class="form-grid"><label>Nome fantasia<input name="fantasia" required></label><label>Razão social<input name="razao" required></label><label>Proprietário<input name="owner" required></label><label>ID do SA-MP<input name="ownerId" required inputmode="numeric"></label><label>Atividade econômica<select name="activity" required><option value="">Selecione</option><option>Comércio</option><option>Serviços</option><option>Transporte</option><option>Indústria</option><option>Alimentação</option><option>Outro</option></select></label><label>Capital social (R$)<input name="capital" placeholder="Ex.: 50.000,00"></label><label>Endereço<input name="address" required></label><label>Município<input name="city" required></label><label>E-mail<input name="email" type="email"></label><label>Telefone<input name="phone"></label><label class="wide">Descrição das atividades<textarea name="description" rows="3"></textarea></label></div><p class="tiny muted">O registro e o CNPJ desta área são cadastros internos do ambiente de interpretação (RP), não registros oficiais perante a Receita Federal.</p><button class="btn primary" type="submit">Enviar solicitação</button><p id="companyMessage" class="form-message"></p></form></div>
+          <div id="empresa-list" class="tab-panel"><div id="companyList" class="publication-list"></div></div>
+          <div id="empresa-ranking" class="tab-panel"><div class="info-panel">O ranking será ordenado pela receita informada e publicada pela administração.</div><div id="companyRanking" class="publication-list"></div></div>
+        </section>
+
+        <section id="page-cegpip" class="page">
+          <div class="page-heading"><p class="eyebrow">COMISSÃO INSTITUCIONAL</p><h1>CEGPIP</h1><p>Comissão Estadual de Gestão e Planejamento das Instituições Públicas.</p></div>
+          <div class="tabs"><button class="tab active" data-tab="ceg-composicao">Composição</button><button class="tab" data-tab="ceg-atas">Atas oficiais</button><button class="tab" data-tab="ceg-programas">Programas</button><button class="tab" data-tab="ceg-publicacoes">Publicações</button></div>
+          <div id="ceg-composicao" class="tab-panel active"><h2>Direção da comissão</h2><div id="commissionLeaders" class="people-grid"></div><h2 class="section-top">Representantes institucionais</h2><div id="commissionRepresentatives" class="institution-grid"></div></div>
+          <div id="ceg-atas" class="tab-panel"><div id="minutesList" class="publication-list"></div></div>
+          <div id="ceg-programas" class="tab-panel"><div id="programList" class="publication-list"></div></div>
+          <div id="ceg-publicacoes" class="tab-panel"><div id="commissionPublications" class="publication-list"></div></div>
+        </section>
+
+        <section id="page-delegacia" class="page">
+          <div class="page-heading"><p class="eyebrow">ÁREA FAZENDÁRIA</p><h1>Delegacia Tributária</h1><p>Processos fazendários e publicações institucionais.</p></div>
+          <div class="tabs"><button class="tab active" data-tab="delegacia-processos">Abertura de processos</button><button class="tab" data-tab="delegacia-publicacoes">Publicações</button><button class="tab" data-tab="delegacia-restrito">Processos restritos</button></div>
+          <div id="delegacia-processos" class="tab-panel active"><form id="processForm" class="form-card"><h2>Abrir processo fazendário</h2><div class="form-grid"><label>Interessado<input name="interested" required></label><label>ID do interessado<input name="interestedId"></label><label>Assunto<input name="subject" required></label><label>Responsável<input name="responsible"></label><label class="wide">Descrição e fundamentação<textarea name="description" rows="4" required></textarea></label></div><button class="btn primary" type="submit">Registrar processo</button><p id="processMessage" class="form-message"></p></form></div>
+          <div id="delegacia-publicacoes" class="tab-panel"><div id="delegaciaPublications" class="publication-list"></div></div>
+          <div id="delegacia-restrito" class="tab-panel"><div id="restrictedProcesses" class="publication-list"></div></div>
+        </section>
+
+        <section id="page-ouvidoria" class="page">
+          <div class="page-heading"><p class="eyebrow">ATENDIMENTO AO CIDADÃO</p><h1>Ouvidoria</h1><p>Registre uma manifestação e acompanhe seu protocolo.</p></div>
+          <form id="ombudsmanForm" class="form-card"><div class="form-grid"><label>Tipo de manifestação<select name="kind"><option>Solicitação</option><option>Reclamação</option><option>Denúncia</option><option>Sugestão</option><option>Elogio</option></select></label><label>Assunto<input name="subject" required></label><label class="wide">Descrição<textarea name="description" rows="5" required></textarea></label></div><button class="btn primary">Enviar manifestação</button><p id="ombudsmanMessage" class="form-message"></p></form><div class="section-block"><h2>Minhas manifestações</h2><div id="myOmbudsman" class="publication-list"></div></div>
+        </section>
+
+        <section id="page-perfil" class="page">
+          <div class="page-heading"><p class="eyebrow">CONTA DO USUÁRIO</p><h1>Meu perfil</h1><p>Gerencie suas informações e solicite identificação institucional.</p></div>
+          <form id="profileForm" class="form-card"><div class="form-grid"><label>Nome de usuário<input name="name" required></label><label>ID SA-MP<input name="id" required></label><label>Foto de perfil<input name="photo" type="url" placeholder="URL da imagem"></label><label>Vínculo institucional<select name="institutional"><option value="">Nenhum</option><option>Secretário de Estado</option><option>Secretário Executivo</option><option>Assessor</option><option>Diretor</option><option>Representante institucional</option><option>Servidor público</option></select></label><label class="wide">Descrição<textarea name="bio" rows="3"></textarea></label></div><button class="btn primary">Salvar perfil</button><p id="profileMessage" class="form-message"></p></form>
+        </section>
+
+        <section id="page-admin" class="page">
+          <div class="page-heading"><p class="eyebrow">ACESSO RESTRITO</p><h1>Painel do Administrador</h1><p>Gerencie publicações, documentos, cadastros e permissões do portal.</p></div>
+          <div id="adminDenied" class="info-panel hidden">Acesso restrito. Esta área está disponível somente para usuários autorizados.</div>
+          <div id="adminPanel" class="hidden">
+            <div class="admin-welcome"><div><span class="pill">ADMINISTRAÇÃO</span><h2>Central de gestão</h2><p class="muted">As alterações salvas serão exibidas nas respectivas áreas do portal.</p></div><div class="admin-stat"><b id="adminPubCount">0</b><small>publicações</small></div></div>
+            <div class="admin-grid">
+              <form id="publicationForm" class="form-card"><h2><i data-lucide="file-plus-2"></i> Nova publicação oficial</h2><div class="form-grid"><label>Tipo<select name="type"><option>Portaria</option><option>Ofício</option><option>Comunicado</option><option>Nota Oficial</option><option>Resolução</option><option>Ata</option></select></label><label>Número<input name="number" placeholder="Ex.: 025/2026" required></label><label>Data<input name="date" type="date" required></label><label>Categoria<select name="category"><option>Diário Oficial</option><option>Movimentação Financeira</option><option>Despesas Públicas</option><option>Reajustes Salariais</option><option>Documentos Fiscais</option><option>CEGPIP</option><option>Delegacia Tributária</option></select></label><label class="wide">Título<input name="title" required></label><label class="wide">Resumo<textarea name="summary" rows="2"></textarea></label><label class="wide">Texto integral<textarea name="body" rows="7" required></textarea></label><label class="wide">Destinatário (opcional)<input name="recipient"></label></div><label class="check"><input type="checkbox" name="publish" checked> Publicar imediatamente</label><button class="btn primary">Gerar publicação e PDF</button><p class="tiny muted">O PDF será preparado para impressão pelo navegador. Na janela de impressão, escolha “Salvar como PDF”.</p><p id="publicationMessage" class="form-message"></p></form>
+              <div class="stack">
+                <form id="permissionForm" class="form-card"><h2><i data-lucide="shield-plus"></i> Conceder acesso</h2><label>Nome de usuário<input name="name" required placeholder="Nome exato da conta"></label><label>ID SA-MP<input name="id" required></label><label>Permissão<select name="role"><option value="admin">Administrador</option><option value="governor">Governador</option><option value="vice">Vice-Governador</option><option value="secretary">Secretário</option><option value="advisor">Assessor</option></select></label><button class="btn primary">Conceder permissão</button><p id="permissionMessage" class="form-message"></p></form>
+                <form id="compositionForm" class="form-card"><h2><i data-lucide="users"></i> Adicionar integrante</h2><label>Nome<input name="name" required></label><label>Cargo<input name="role" required></label><label>Foto (URL)<input name="photo" type="url"></label><button class="btn primary">Adicionar à composição</button></form>
+                <form id="contractForm" class="form-card"><h2><i data-lucide="images"></i> Contratos administrativos</h2><label>Imagem do contrato (URL)<input name="url" type="url" required></label><button class="btn primary">Adicionar imagem</button><p class="tiny muted">A área pública de contratos exibirá somente as imagens cadastradas.</p></form>
+              </div>
+            </div>
+            <div class="section-block"><h2>Publicações cadastradas</h2><div id="adminPublicationList" class="publication-list"></div></div>
+            <div class="section-block"><h2>Solicitações empresariais</h2><div id="adminCompanyList" class="publication-list"></div></div>
+          </div>
+        </section>
+
+        <section id="page-contratos" class="page">
+          <div class="page-heading"><p class="eyebrow">TRANSPARÊNCIA</p><h1>Contratos administrativos</h1></div>
+          <div id="contractImages" class="contract-gallery"></div>
+        </section>
+      </main>
+    </div>
+    <footer class="footer"><div><b>SEFAZ-SP</b><span>Secretaria da Fazenda do Estado de São Paulo</span></div><span>Portal institucional · Ambiente de demonstração</span></footer>
+  </div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
